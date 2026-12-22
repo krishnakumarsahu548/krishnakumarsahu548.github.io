@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishna Kumar Sahu, neural networks on chips</title>
+<meta name="description" content="Krishna Kumar Sahu is a Ph.D. researcher at IIT (ISM) Dhanbad working on FPGA-based AI accelerators for deep and spiking neural networks, with a background in analog and memory circuit design.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Krishna Kumar Sahu, neural networks on chips">
+<meta property="og:description" content="Ph.D. researcher at IIT (ISM) Dhanbad. Draw a digit and watch a neural network read it.">
+<meta property="og:image" content="assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff6b9a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+<a class="skip" href="#networks">Skip to the work</a>
+<main>
+
+<section id="top">
+  <nav aria-label="Main">
+    <a href="#networks">Networks</a><a href="#memory">Memory</a><a href="#analog">Analog</a><a href="#bench">Test</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>Krishna Kumar Sahu</h1>
+    <p class="lead">I put neural networks on chips. I’m a Ph.D. researcher at IIT (ISM) Dhanbad, working on FPGA-based AI accelerators for deep and spiking neural networks.</p>
+    <p>Before this I spent my M.Tech at NIT Raipur designing the circuits underneath: memory cells, sense amplifiers and analog blocks, drawn by hand and checked down to their parasitics.</p>
+    <div class="links"><a href="#networks">See my work</a><a href="mailto:krishnakumarsahu548@gmail.com">Email me</a><a href="https://www.linkedin.com/in/krishnakumar548/">LinkedIn</a></div>
+  </div>
+  <figure class="plate" aria-label="A surface you can draw a digit on, read by a small neural network">
+    <canvas id="surface" role="img" aria-label="A woven grid of pink and green lines. Draw a digit on it with a mouse or finger, or use the number buttons below."></canvas>
+    <div class="reader">
+      <div class="answer">
+        <div><output id="said" aria-live="polite">Draw a digit, 0 to 9</output>
+          <div class="modes"><button id="deep" type="button" aria-pressed="true">Deep</button><button id="spiking" type="button" aria-pressed="false">Spiking</button><button id="clear" type="button">Clear</button></div></div>
+        <svg id="votes" aria-hidden="true"></svg>
+      </div>
+      <div class="samples" role="group" aria-label="Show a handwritten sample"><button type="button">0</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button></div>
+      <small>Draw on the grid, or pick a handwritten sample. This is a small network running in your browser, not my FPGA design. Spiking mode uses the same weights, but its neurons only send pulses.</small>
+    </div>
+  </figure>
+</section>
+
+<section id="networks">
+  <h2>Two networks that read handwriting, built in hardware</h2>
+  <p class="lead">A neural network on a laptop is software. On an FPGA it has to become memory, multipliers and wires that all meet their timing.</p>
+  <figure class="plate">
+    <svg viewBox="0 0 720 900" role="img" aria-label="Diagram. One handwritten digit feeds two networks. The DNN passes through dense layers. The CNN passes through convolution, pooling and fully connected layers. Both end in an answer from 0 to 9: 98% correct for the DNN and 99% for the CNN.">
+      <rect class="pk" x="-1500" y="-900" width="1890" height="2700"/><rect class="gr" x="330" y="-900" width="1890" height="2700"/>
+      <rect x="255" y="10" width="210" height="210" fill="#fff"/><rect x="309" y="30" width="32" height="32" class="pk"/><rect x="309" y="30" width="32" height="32" class="gr"/><rect x="343" y="30" width="32" height="32" class="pk"/><rect x="343" y="30" width="32" height="32" class="gr"/><rect x="377" y="30" width="32" height="32" class="pk"/><rect x="377" y="30" width="32" height="32" class="gr"/><rect x="275" y="64" width="32" height="32" class="pk"/><rect x="275" y="64" width="32" height="32" class="gr"/><rect x="411" y="64" width="32" height="32" class="pk"/><rect x="411" y="64" width="32" height="32" class="gr"/><rect x="343" y="98" width="32" height="32" class="pk"/><rect x="343" y="98" width="32" height="32" class="gr"/><rect x="377" y="98" width="32" height="32" class="pk"/><rect x="377" y="98" width="32" height="32" class="gr"/><rect x="275" y="132" width="32" height="32" class="pk"/><rect x="275" y="132" width="32" height="32" class="gr"/><rect x="411" y="132" width="32" height="32" class="pk"/><rect x="411" y="132" width="32" height="32" class="gr"/><rect x="309" y="166" width="32" height="32" class="pk"/><rect x="309" y="166" width="32" height="32" class="gr"/><rect x="343" y="166" width="32" height="32" class="pk"/><rect x="343" y="166" width="32" height="32" class="gr"/><rect x="377" y="166" width="32" height="32" class="pk"/><rect x="377" y="166" width="32" height="32" class="gr"/>
+      <rect x="60" y="246" width="600" height="50" fill="#004756"/>
+      <text class="m w" x="360" y="282">the same digit goes to both</text>
+      <text class="big m" x="190" y="400">DNN</text><text class="big m" x="530" y="400">CNN</text>
+      <g><rect class="gr" x="60" y="450" width="270" height="52"/><rect class="gr" x="85" y="530" width="220" height="52"/><rect class="gr" x="110" y="610" width="170" height="52"/>
+      <text class="m w" x="195" y="486">dense layer</text><text class="m w" x="195" y="566">dense layer</text><text class="m w" x="195" y="646">dense layer</text></g>
+      <g><rect class="pk" x="390" y="450" width="270" height="52"/><rect class="pk" x="415" y="530" width="220" height="52"/><rect class="pk" x="400" y="610" width="250" height="52"/>
+      <text class="m w" x="525" y="486">convolution</text><text class="m w" x="525" y="566">pooling</text><text class="m w" x="525" y="646">fully connected</text></g>
+      <text class="big m" x="190" y="772">98%</text><text class="big m" x="530" y="772">99%</text>
+      <text class="m" x="190" y="820">of digits right</text><text class="m" x="530" y="820">of digits right</text>
+    </svg>
+    <figcaption>One input, two architectures. Block sizes are illustrative.</figcaption>
+  </figure>
+  <p>During 2026 I implemented a deep neural network (DNN) in SystemVerilog, with its weights stored in the FPGA’s own block RAM, right beside the logic that uses them. It classifies digits with <strong>98% accuracy</strong>.</p>
+  <p>I then designed and deployed a convolutional network (CNN) with convolution, pooling and fully connected layers. It reaches <strong>99%</strong>. For both I ran synthesis and timing analysis in Vivado, trimmed LUT and BRAM use, cut switching activity to save power, and debugged on the chip itself with an Integrated Logic Analyzer (ILA).</p>
+  <div class="paper"><p><cite>Digit Recognition using a Neural Network Model Implemented on FPGA with SystemVerilog</cite></p><p><strong>K. K. Sahu</strong> et al. Springer conference paper.</p></div>
+</section>
+
+<section id="memory">
+  <h2>Six transistors that hold one bit</h2>
+  <p class="lead">AI accelerators spend much of their area and energy on memory. I designed an SRAM cell and the circuits that surround it, from schematic to verified layout.</p>
+  <figure class="plate">
+    <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Simplified layout of a six-transistor SRAM cell. Green diffusion strips run vertically, pink polysilicon strips run horizontally, and the six places where they cross are labelled: two pass transistors, two pull-downs and two pull-ups.">
+      <rect class="gr" x="60" y="0" width="140" height="900"/><rect class="gr" x="245" y="370" width="105" height="530"/><rect class="gr" x="370" y="0" width="105" height="530"/><rect class="gr" x="520" y="0" width="140" height="900"/>
+      <rect class="pk" x="0" y="225" width="225" height="95"/><rect class="pk" x="262" y="225" width="430" height="95"/>
+      <rect class="pk" x="28" y="580" width="430" height="95"/><rect class="pk" x="495" y="580" width="225" height="95"/>
+      <g class="t"><text class="m w" x="130" y="282">pass</text><text class="m w" x="422" y="282">pull-up</text><text class="m w" x="590" y="282">pull-down</text>
+      <text class="m w" x="130" y="637">pull-down</text><text class="m w" x="297" y="637">pull-up</text><text class="m w" x="590" y="637">pass</text></g>
+    </svg>
+    <figcaption>Green is diffusion, pink is polysilicon. Wherever the two layers cross, there is a transistor. Simplified from a standard 6T cell.</figcaption>
+  </figure>
+  <p>The work covers a 6T bitcell in 90 nm CMOS with its row decoder, precharge circuit, write driver, wordline driver and latch-based sense amplifier, all in Cadence Virtuoso.</p>
+  <p>I drew custom layouts, took them through DRC, LVS and parasitic extraction, then simulated read, write and hold. I evaluated noise margin (SNM), read stability, write margin, access delay, leakage and power across operating conditions.</p>
+</section>
+
+<section id="sensing">
+  <h2>Deciding between two nearly equal voltages</h2>
+  <p class="lead">When an SRAM cell is read, it barely moves the bitlines. A sense amplifier has to turn that small difference into a clear 0 or 1, quickly.</p>
+  <figure class="plate">
+    <svg viewBox="0 0 720 900" role="img" aria-label="Illustrative waveform of a latch sense amplifier. Both outputs fall together, then split: one returns high and the other drops to zero.">
+      <path class="pk" d="M-1500 700 L-1500 140 L0.0 140.3 L9.0 140.4 L18.0 140.6 L27.0 140.7 L36.0 141.0 L45.0 141.3 L54.0 141.7 L63.0 142.2 L72.0 142.9 L81.0 143.7 L90.0 144.9 L99.0 146.4 L108.0 148.4 L117.0 150.9 L126.0 154.1 L135.0 158.2 L144.0 163.4 L153.0 169.9 L162.0 177.8 L171.0 187.3 L180.0 198.5 L189.0 211.3 L198.0 225.4 L207.0 240.6 L216.0 256.2 L225.0 271.6 L234.0 286.2 L243.0 299.4 L252.0 310.8 L261.0 320.0 L270.0 327.0 L279.0 331.7 L288.0 334.1 L297.0 334.3 L306.0 332.3 L315.0 328.2 L324.0 322.0 L333.0 313.8 L342.0 303.7 L351.0 292.1 L360.0 279.1 L369.0 265.2 L378.0 250.9 L387.0 236.7 L396.0 223.0 L405.0 210.2 L414.0 198.6 L423.0 188.3 L432.0 179.5 L441.0 171.9 L450.0 165.6 L459.0 160.5 L468.0 156.3 L477.0 152.9 L486.0 150.1 L495.0 148.0 L504.0 146.3 L513.0 144.9 L522.0 143.8 L531.0 143.0 L540.0 142.3 L549.0 141.8 L558.0 141.4 L567.0 141.1 L576.0 140.9 L585.0 140.7 L594.0 140.5 L603.0 140.4 L612.0 140.3 L621.0 140.2 L630.0 140.2 L639.0 140.2 L648.0 140.1 L657.0 140.1 L666.0 140.1 L675.0 140.1 L684.0 140.0 L693.0 140.0 L702.0 140.0 L711.0 140.0 L720.0 140.0 L2200 140.0 L2200 700 Z"/><path class="gr" d="M-1500 700 L-1500 140 L0.0 140.3 L9.0 140.4 L18.0 140.6 L27.0 140.8 L36.0 141.0 L45.0 141.3 L54.0 141.7 L63.0 142.3 L72.0 143.0 L81.0 143.9 L90.0 145.1 L99.0 146.7 L108.0 148.7 L117.0 151.3 L126.0 154.7 L135.0 159.0 L144.0 164.4 L153.0 171.1 L162.0 179.3 L171.0 189.3 L180.0 201.0 L189.0 214.5 L198.0 229.6 L207.0 245.9 L216.0 263.0 L225.0 280.3 L234.0 297.3 L243.0 313.6 L252.0 328.8 L261.0 343.0 L270.0 356.2 L279.0 368.7 L288.0 380.7 L297.0 392.7 L306.0 405.2 L315.0 418.4 L324.0 432.7 L333.0 448.4 L342.0 465.6 L351.0 484.1 L360.0 503.8 L369.0 524.3 L378.0 544.9 L387.0 565.2 L396.0 584.6 L405.0 602.5 L414.0 618.7 L423.0 633.0 L432.0 645.4 L441.0 655.8 L450.0 664.5 L459.0 671.7 L468.0 677.5 L477.0 682.2 L486.0 686.0 L495.0 689.0 L504.0 691.4 L513.0 693.2 L522.0 694.7 L531.0 695.9 L540.0 696.8 L549.0 697.5 L558.0 698.0 L567.0 698.5 L576.0 698.8 L585.0 699.1 L594.0 699.3 L603.0 699.4 L612.0 699.6 L621.0 699.7 L630.0 699.7 L639.0 699.8 L648.0 699.8 L657.0 699.9 L666.0 699.9 L675.0 699.9 L684.0 699.9 L693.0 700.0 L702.0 700.0 L711.0 700.0 L720.0 700.0 L2200 700.0 L2200 700 Z"/><rect x="-1500" y="699" width="3700" height="1200" fill="#004756"/>
+      <text class="w" x="40" y="640">both fall together</text><text x="452" y="300">one returns high</text><text class="w" x="40" y="800">time runs left to right</text><text class="w e" x="690" y="800">the other drops to 0</text>
+    </svg>
+    <figcaption>The two outputs of a latch sense amplifier. An illustrative waveform, not a measured one.</figcaption>
+  </figure>
+  <p>I designed a StrongARM latch sense amplifier at transistor level for high-speed SRAM reads in 90 nm CMOS. Its positive feedback amplifies the difference until one side wins.</p>
+  <p>I sized the transistors for speed, regeneration, power and robustness, and drew the layout with care for device matching, since a mismatch between the two halves can tip the decision the wrong way. After DRC, LVS and extraction, I checked how the parasitics changed its sensing performance.</p>
+</section>
+
+<section id="analog">
+  <h2>An amplifier that stays stable at 135 MHz</h2>
+  <p class="lead">I designed and optimised a two-stage CMOS operational transconductance amplifier (OTA) with Miller compensation in 90 nm.</p>
+  <figure class="plate">
+    <svg viewBox="0 20 720 800" role="img" aria-label="Gain and phase against frequency. Gain starts at 51 dB and reaches zero at 135 MHz, where 62 degrees of phase margin remain.">
+      <path class="gr" d="M60 720 L60.0 124.4 L66.0 125.0 L72.0 125.6 L78.0 126.3 L84.0 127.0 L90.0 127.9 L96.0 128.9 L102.0 129.9 L108.0 131.1 L114.0 132.5 L120.0 134.0 L126.0 135.7 L132.0 137.6 L138.0 139.8 L144.0 142.2 L150.0 144.8 L156.0 147.8 L162.0 151.2 L168.0 154.9 L174.0 159.0 L180.0 163.6 L186.0 168.7 L192.0 174.4 L198.0 180.6 L204.0 187.4 L210.0 194.9 L216.0 203.0 L222.0 211.7 L228.0 221.0 L234.0 230.8 L240.0 241.1 L246.0 251.8 L252.0 262.7 L258.0 273.8 L264.0 284.7 L270.0 295.5 L276.0 306.0 L282.0 316.1 L288.0 325.7 L294.0 334.7 L300.0 343.0 L306.0 350.8 L312.0 358.0 L318.0 364.5 L324.0 370.5 L330.0 375.9 L336.0 380.9 L342.0 385.4 L348.0 389.4 L354.0 393.1 L360.0 396.5 L366.0 399.6 L372.0 402.4 L378.0 405.0 L384.0 407.4 L390.0 409.6 L396.0 411.7 L402.0 413.7 L408.0 415.6 L414.0 417.5 L420.0 419.3 L426.0 421.1 L432.0 422.9 L438.0 424.8 L444.0 426.7 L450.0 428.7 L456.0 430.9 L462.0 433.1 L468.0 435.6 L474.0 438.2 L480.0 441.1 L486.0 444.2 L492.0 447.6 L498.0 451.4 L504.0 455.6 L510.0 460.2 L516.0 465.2 L522.0 470.8 L528.0 476.9 L534.0 483.6 L540.0 490.8 L546.0 498.7 L552.0 507.3 L558.0 516.4 L564.0 526.1 L570.0 536.2 L576.0 546.8 L582.0 557.6 L588.0 568.6 L594.0 579.7 L600.0 590.5 L606.0 601.1 L612.0 611.4 L618.0 621.1 L624.0 630.3 L630.0 638.9 L636.0 646.8 L642.0 654.1 L648.0 660.8 L654.0 666.9 L660.0 672.4 L660.0 720 Z"/><path class="pk" d="M60 720 L60.0 210.0 L66.0 210.0 L72.0 210.0 L78.0 210.0 L84.0 210.1 L90.0 210.1 L96.0 210.1 L102.0 210.1 L108.0 210.1 L114.0 210.2 L120.0 210.2 L126.0 210.3 L132.0 210.4 L138.0 210.5 L144.0 210.6 L150.0 210.7 L156.0 210.9 L162.0 211.2 L168.0 211.5 L174.0 211.8 L180.0 212.3 L186.0 212.8 L192.0 213.6 L198.0 214.4 L204.0 215.5 L210.0 216.8 L216.0 218.4 L222.0 220.4 L228.0 222.7 L234.0 225.5 L240.0 228.7 L246.0 232.5 L252.0 236.8 L258.0 241.7 L264.0 247.2 L270.0 253.2 L276.0 259.7 L282.0 266.8 L288.0 274.3 L294.0 282.2 L300.0 290.5 L306.0 299.1 L312.0 307.9 L318.0 317.0 L324.0 326.2 L330.0 335.6 L336.0 345.1 L342.0 354.7 L348.0 364.4 L354.0 374.1 L360.0 383.9 L366.0 393.8 L372.0 403.6 L378.0 413.5 L384.0 423.5 L390.0 433.4 L396.0 443.3 L402.0 453.3 L408.0 463.3 L414.0 473.3 L420.0 483.3 L426.0 493.3 L432.0 503.3 L438.0 513.3 L444.0 523.3 L450.0 533.4 L456.0 543.4 L462.0 553.5 L468.0 563.6 L474.0 573.7 L480.0 583.8 L486.0 594.0 L492.0 604.2 L498.0 614.4 L504.0 624.8 L510.0 635.2 L516.0 645.7 L522.0 656.4 L528.0 667.2 L534.0 678.2 L540.0 689.4 L546.0 700.9 L552.0 712.7 L555.6 720.0 L555.6 720 Z"/>
+      <path class="ln" d="M60 720H660M555.6 720V512.7"/>
+      <text x="76" y="104">phase</text><text class="w" x="76" y="256">gain, 51 dB</text>
+      <text class="e" x="660" y="420">62° margin left</text><path class="ln" d="M555.6 512.7V436"/>
+      <text x="60" y="764">10 kHz</text><text class="m" x="555.6" y="764">135 MHz</text>
+    </svg>
+    <figcaption>Where the gain runs out, 62° of phase margin is still in hand. A two-pole curve fitted to my simulated figures.</figcaption>
+  </figure>
+  <dl class="facts">
+    <div><dt>DC gain</dt><dd>51 dB</dd></div>
+    <div><dt>Unity-gain bandwidth</dt><dd>135 MHz</dd></div>
+    <div><dt>Phase margin</dt><dd>62°</dd></div>
+    <div><dt>Power</dt><dd>186 µW</dd></div>
+  </dl>
+  <p>I analysed the operating point, AC response, transient behaviour, stability and slew rate in SPICE. Then I drew the layout and validated it after extraction, keeping parasitic losses small.</p>
+</section>
+
+<section id="bandgap">
+  <h2>A reference that ignores the temperature</h2>
+  <p class="lead">Every analog chip needs one voltage it can trust. A bandgap reference makes it by adding something that falls with heat to something that rises with it.</p>
+  <figure class="plate">
+    <svg viewBox="0 0 720 900" role="img" aria-label="Diagram of the bandgap principle: a falling CTAT voltage and a rising PTAT voltage stack up to a level total across temperature.">
+      <path class="pk" d="M-350 1800V170L1070 820.4V1800Z"/><path class="gr" d="M-350 170H1070V820.4Z"/>
+      <path class="pk" d="M-1500 158H2200V170H-1500Z"/><path class="gr" d="M-1500 158H2200V170H-1500Z"/>
+      <text x="40" y="134">their sum stays level</text><text class="e" x="680" y="330">PTAT rises with heat</text><text x="40" y="720">CTAT falls with heat</text>
+      <text x="40" y="860">cold</text><text class="e" x="680" y="860">hot</text>
+    </svg>
+    <figcaption>The principle: two opposite slopes, added to cancel. Not to scale.</figcaption>
+  </figure>
+  <p>I designed the PTAT and CTAT compensation, the bias circuit and the startup circuit that makes sure the reference wakes up in the right state, in 90 nm CMOS.</p>
+  <p>The layout went through DRC, LVS, extraction and post-layout validation. I verified line regulation, temperature coefficient, power consumption and startup across supply and temperature.</p>
+</section>
+
+<section id="bench">
+  <h2>Finding the one corner that fails</h2>
+  <p class="lead">A circuit has to work when the silicon is slow, the supply is low and the chip is hot. I write Python that checks all of those cases, so nobody has to read waveforms by eye.</p>
+  <figure class="plate on-green">
+    <svg viewBox="0 0 720 900" role="img" aria-label="Twenty-seven blocks, one for each corner checked. Twenty-six are dark and one is highlighted as failing: slow silicon, 0.9 volts, 125 degrees Celsius.">
+      <g><rect class="pk" x="40" y="40" width="200" height="74"/><rect class="pk" x="260" y="40" width="200" height="74"/><rect class="pk" x="480" y="40" width="200" height="74"/><rect class="pk" x="40" y="134" width="200" height="74"/><rect class="pk" x="260" y="134" width="200" height="74"/><rect class="pk" x="480" y="134" width="200" height="74"/><rect class="pk" x="40" y="228" width="200" height="74"/><rect class="pk" x="260" y="228" width="200" height="74"/><rect class="pk" x="480" y="228" width="200" height="74"/><rect class="pk" x="40" y="322" width="200" height="74"/><rect class="pk" x="260" y="322" width="200" height="74"/><rect class="pk" x="480" y="322" width="200" height="74"/><rect class="pk" x="40" y="416" width="200" height="74"/><rect class="pk" x="260" y="416" width="200" height="74"/><rect class="pk" x="480" y="416" width="200" height="74"/><rect class="pk" x="40" y="510" width="200" height="74"/><rect class="pk" x="260" y="510" width="200" height="74"/><rect class="pk" x="480" y="510" width="200" height="74"/><rect class="pk" x="40" y="604" width="200" height="74"/><rect class="pk" x="260" y="604" width="200" height="74"/><rect class="pk" x="480" y="604" width="200" height="74"/><rect class="pk" x="40" y="698" width="200" height="74"/><rect class="pk" x="260" y="698" width="200" height="74"/><rect class="pk" x="480" y="698" width="200" height="74"/><rect class="pk" x="40" y="792" width="200" height="74"/><rect class="pk" x="260" y="792" width="200" height="74"/></g><rect x="480" y="792" width="200" height="74" fill="#fff"/><text class="m" x="580" y="840">this one fails</text>
+    </svg>
+    <figcaption>27 corners, one failure: slow transistors (SS), 0.9 V, 125 °C.</figcaption>
+  </figure>
+  <h3>Corner regression</h3>
+  <p>My script pulls sensing delay and signal out of waveform files, checks them against the spec across 27 process, voltage and temperature corners, and writes a summary report. On sample data it flagged the failing corner shown here.</p>
+  <h3>Bench automation</h3>
+  <p>I built an object-oriented framework with SCPI-style drivers for a supply, a thermal chamber and a multimeter. The instruments are simulated for now, and the drivers can be swapped for real PyVISA ones.</p>
+  <p>It swept a modelled regulator through 20 test points, 4 temperatures by 5 supplies, and reported 2.07 mV/V line regulation and a 33 ppm/°C temperature coefficient.</p>
+</section>
+
+<section id="about">
+  <h2>From transistors up to networks</h2>
+  <p class="lead">I started in electrical engineering, moved down into transistors, and now work on the hardware that runs AI.</p>
+  <figure class="plate photo">
+    <img src="assets/krishna-kumar-sahu.jpg" width="1086" height="1448" alt="Portrait of Krishna Kumar Sahu in a dark suit and tie">
+  </figure>
+  <p>My Ph.D. is supervised by Prof. Rajeev Kumar Ranjan and funded by an institute fellowship. I’m interested in neuromorphic computing, memristor-based circuits, low-power VLSI and hardware-efficient architectures.</p>
+  <dl class="facts">
+    <div><dt>Since 2026</dt><dd>Ph.D., Electronics Engineering, IIT (ISM) Dhanbad</dd></div>
+    <div><dt>2026</dt><dd>M.Tech, VLSI Design and Embedded Systems, NIT Raipur. CPI 8.35</dd></div>
+    <div><dt>2025 to 2026</dt><dd>Teaching assistant, VLSI and analog electronics lab, NIT Raipur. I helped students run experiments, read their simulations and debug their circuits.</dd></div>
+    <div><dt>2023</dt><dd>B.Tech, Electrical Engineering, Supaul College of Engineering. CPI 8.22</dd></div>
+    <div><dt>Recognition</dt><dd>2nd position, INDUSTRIX 2026, the M.Tech technical event at NIT Raipur. GATE qualified in 2024 and 2026.</dd></div>
+    <div><dt>Certificates</dt><dd>Analog and Mixed Signal IC Design (MeitY, Government of India). Digital Electronics and Introduction to Internet of Things (NPTEL).</dd></div>
+  </dl>
+  <h3>What I work with</h3>
+  <dl class="facts">
+    <div><dt>Networks on FPGA</dt><dd>SystemVerilog, Verilog, Vivado, ModelSim, XSIM, ILA</dd></div>
+    <div><dt>Memory and analog</dt><dd>Cadence Virtuoso, LTspice, Silvaco ATLAS (TCAD)</dd></div>
+    <div><dt>Layout sign-off</dt><dd>Full-custom layout, DRC, LVS, PEX, corner analysis</dd></div>
+    <div><dt>Test automation</dt><dd>Python, C, C++, UNIX shell</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="contact" id="contact"><div>
+  <h2>Working on AI hardware or circuits? Write to me.</h2>
+  <a class="mail" href="mailto:krishnakumarsahu548@gmail.com">krishnakumarsahu548@gmail.com</a>
+  <div class="also"><a href="https://www.linkedin.com/in/krishnakumar548/">LinkedIn</a><a class="cv" href="assets/krishna-kumar-sahu-resume.pdf" download>Download my résumé (PDF)</a><a href="#top">Back to the top</a></div>
+</div></footer>
+<script src="scripts/network.js"></script>
+<script src="scripts/site.js"></script>
+</body>
+</html>
