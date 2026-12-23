@@ -1,16 +1,15 @@
-/* Two parts: 1) the drawing surface and the network that reads it, 2) changing the plate as you scroll. */
+/* The drawing surface and the small network that reads it. */
 (function () {
   'use strict';
   var root = document.documentElement;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var $ = function (id) { return document.getElementById(id); };
 
-  /* ---------- 1. The drawing surface ---------- */
   var COLS = 28, N = 28, STEPS = 48;
   var canvas = $('surface'), ctx = canvas.getContext('2d');
   var votes = $('votes'), said = $('said');
   var css = getComputedStyle(root);
-  var PINK = css.getPropertyValue('--pink').trim(), GREEN = css.getPropertyValue('--green').trim();
+  var BLUE = css.getPropertyValue('--blue').trim();
   var rows = 28, cell = 20, ink = new Float32Array(COLS * rows), shown = new Float32Array(COLS * rows);
   var pointer = null, drawing = false, last = null, raf = 0, reveal = 1, spiking = false, touched = false, spikeTimer = 0, shownSample = 8;
 
@@ -86,10 +85,10 @@
     for (var d = 0; d < 10; d++) {
       var x = d * c;
       if (train) {
-        for (var t = 0; t < upto; t++) if (train[t][d]) s += '<rect x="' + (x + c * .12) + '" y="' + (base - (t + 1) * top / STEPS) + '" width="' + c * .76 + '" height="' + Math.max(1, top / STEPS * .62) + '" fill="' + (d === best ? 'var(--ink)' : 'var(--green)') + '"/>';
+        for (var t = 0; t < upto; t++) if (train[t][d]) s += '<rect x="' + (x + c * .12) + '" y="' + (base - (t + 1) * top / STEPS) + '" width="' + c * .76 + '" height="' + Math.max(1, top / STEPS * .62) + '" fill="' + (d === best ? 'var(--ink)' : '#9db2f0') + '"/>';
       } else if (bars) {
         var b = Math.max(1, bars[d] * top);
-        s += '<rect x="' + (x + c * .12) + '" y="' + (base - b) + '" width="' + c * .76 + '" height="' + b + '" fill="' + (d === best ? 'var(--ink)' : 'var(--green)') + '"/>';
+        s += '<rect x="' + (x + c * .12) + '" y="' + (base - b) + '" width="' + c * .76 + '" height="' + b + '" fill="' + (d === best ? 'var(--ink)' : '#9db2f0') + '"/>';
       }
       s += '<text x="' + (x + c / 2) + '" y="' + (h - 5) + '" text-anchor="middle" style="font-size:17px;font-weight:' + (d === best ? 800 : 400) + '">' + d + '</text>';
     }
@@ -125,13 +124,12 @@
       var diff = goal - shown[i];
       if (Math.abs(diff) > .006 && !still.matches) { shown[i] += diff * (diff > 0 ? .45 : .13); moving = true; } else shown[i] = goal;
     }
-    ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = PINK;
-    for (y = 0; y < rows; y++) for (x = 0; x < COLS; x++) { var a = cell * (.2 + .76 * shown[y * COLS + x]); ctx.fillRect((x + .5) * cell - a / 2, y * cell, a, cell + .5); }
-    ctx.fillStyle = GREEN;
-    for (y = 0; y < rows; y++) for (x = 0; x < COLS; x++) { var b = cell * (.2 + .76 * shown[y * COLS + x]); ctx.fillRect(x * cell, (y + .5) * cell - b / 2, cell + .5, b); }
+    for (y = 0; y < rows; y++) for (x = 0; x < COLS; x++) {
+      var v = shown[y * COLS + x], a = cell * (.16 + .74 * v);
+      ctx.fillStyle = v > .12 ? BLUE : '#b9c4e6';
+      ctx.fillRect((x + .5) * cell - a / 2, (y + .5) * cell - a / 2, a, a);
+    }
     if (moving) wake();
   }
   function wake() { if (!raf) raf = requestAnimationFrame(paint); }
@@ -205,19 +203,7 @@
     b.addEventListener('click', function () { sample(d); });
   });
 
-  /* ---------- 2. The still half changes with the text ---------- */
-  root.classList.add('js');
-  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
-  var plates = sections.map(function (s) { return s.querySelector('.plate'); }), current = -1;
-  function pick() {
-    var line = window.innerHeight * .55, n = 0;
-    sections.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) n = i; });
-    if (n === current) return;
-    current = n;
-    plates.forEach(function (p, i) { p.classList.toggle('on', i === n); p.classList.toggle('past', i < n); });
-  }
-  window.addEventListener('scroll', pick, { passive: true });
-  window.addEventListener('resize', function () { pick(); size(); });
-  pick(); size(); sample(8);
+  window.addEventListener('resize', size);
+  size(); sample(8);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
 })();
